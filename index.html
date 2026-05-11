@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma moderna de registro y acceso con diseño de vanguardia">
+    <title>AuthFlow - Plataforma de Registro Moderna</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>AuthFlow</h1>
+                <p class="tagline">Seguridad y Elegancia</p>
+            </div>
+            <nav class="nav-principal">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#registro">Registro</a></li>
+                    <li><a href="#informacion">Información</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb">
+        <div class="container">
+            <span><a href="#inicio">Inicio</a></span>
+            <span class="separator">/</span>
+            <span>Registro de Usuario</span>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="registro" class="section-registro">
+            <div class="container">
+                <div class="registro-wrapper">
+                    <article class="info-column">
+                        <h2>Únete a Nuestra Comunidad</h2>
+                        <p>Acceso seguro y confiable a todos nuestros servicios premium. Completa el formulario para comenzar tu viaje hoy mismo.</p>
+                        
+                        <div class="beneficios">
+                            <h3>Beneficios Exclusivos</h3>
+                            <ul>
+                                <li>Seguridad de Nivel Enterprise</li>
+                                <li>Soporte Técnico 24/7</li>
+                                <li>Acceso a Recursos Premium</li>
+                                <li>Actualizaciones Automáticas</li>
+                            </ul>
+                        </div>
+
+                        <div class="seccion-extra">
+                            <button id="toggleInfoBtn" class="btn-toggle">
+                                <span class="toggle-icon"></span>
+                                Requisitos de Seguridad
+                            </button>
+                            <div id="infoDetalle" class="info-detalle">
+                                <h4>Políticas de Contraseña</h4>
+                                <ul>
+                                    <li>Mínimo 8 caracteres</li>
+                                    <li>Debe contener mayúsculas y minúsculas</li>
+                                    <li>Debe incluir números</li>
+                                    <li>Se recomienda usar caracteres especiales</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="form-column">
+                        <form id="formularioRegistro" action="/api/registro" method="POST" class="form-registro">
+                            <fieldset>
+                                <legend>Datos Personales</legend>
+                                
+                                <div class="form-group">
+                                    <label for="nombre">Nombre Completo</label>
+                                    <input 
+                                        type="text" 
+                                        id="nombre" 
+                                        name="nombre" 
+                                        placeholder="Juan Pérez García"
+                                        required
+                                        minlength="3"
+                                        maxlength="100"
+                                    >
+                                    <span class="error-message" id="error-nombre"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Correo Electrónico</label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email" 
+                                        placeholder="tu@email.com"
+                                        required
+                                    >
+                                    <span class="error-message" id="error-email"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password">Contraseña</label>
+                                    <input 
+                                        type="password" 
+                                        id="password" 
+                                        name="password" 
+                                        placeholder="Min. 8 caracteres"
+                                        required
+                                        minlength="8"
+                                    >
+                                    <span class="error-message" id="error-password"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirmar Contraseña</label>
+                                    <input 
+                                        type="password" 
+                                        id="confirmPassword" 
+                                        name="confirmPassword" 
+                                        placeholder="Repite tu contraseña"
+                                        required
+                                    >
+                                    <span class="error-message" id="error-confirmPassword"></span>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Preferencias</legend>
+                                
+                                <div class="form-group checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input 
+                                            type="checkbox" 
+                                            id="terminos" 
+                                            name="terminos"
+                                            required
+                                        >
+                                        <span>Acepto los Términos y Condiciones</span>
+                                    </label>
+                                    <span class="error-message" id="error-terminos"></span>
+                                </div>
+
+                                <div class="form-group radio-group">
+                                    <label class="radio-label">
+                                        <input 
+                                            type="radio" 
+                                            id="plan-basico" 
+                                            name="plan" 
+                                            value="basico"
+                                            required
+                                        >
+                                        <span>Plan Básico (Gratuito)</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input 
+                                            type="radio" 
+                                            id="plan-premium" 
+                                            name="plan" 
+                                            value="premium"
+                                        >
+                                        <span>Plan Premium ($9.99/mes)</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-group checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input 
+                                            type="checkbox" 
+                                            id="newsletter" 
+                                            name="newsletter"
+                                        >
+                                        <span>Deseo recibir actualizaciones por email</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <button type="submit" class="btn-principal">Crear Cuenta</button>
+                            <p class="login-link">¿Ya tienes cuenta? <a href="#login">Inicia sesión aquí</a></p>
+                        </form>
+
+                        <div id="mensajeConfirmacion" class="mensaje-confirmacion oculto">
+                            <div class="confirmacion-contenido">
+                                <h3>¡Registro Exitoso!</h3>
+                                <p id="textoConfirmacion"></p>
+                                <button class="btn-confirmacion" onclick="location.reload()">Volver al Inicio</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="informacion" class="section-info">
+                <div class="container">
+                    <h2>Por Qué Elegirnos</h2>
+                    <div class="info-grid">
+                        <article class="info-card">
+                            <h3>Seguridad Avanzada</h3>
+                            <p>Protección de datos con encriptación de última generación y cumplimiento de normativas internacionales.</p>
+                        </article>
+                        <article class="info-card">
+                            <h3>Rendimiento</h3>
+                            <p>Velocidad optimizada y disponibilidad garantizada con infraestructura de clase mundial.</p>
+                        </article>
+                        <article class="info-card">
+                            <h3>Facilidad de Uso</h3>
+                            <p>Interfaz intuitiva diseñada para usuarios de todos los niveles técnicos.</p>
+                        </article>
+                        <article class="info-card">
+                            <h3>Acceso Global</h3>
+                            <p>Conecta desde cualquier lugar del mundo con soporte multiidioma y multidivisas.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre AuthFlow</h4>
+                    <ul>
+                        <li><a href="#acerca">Acerca de Nosotros</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#carrera">Carrera</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacidad">Política de Privacidad</a></li>
+                        <li><a href="#terminos">Términos de Servicio</a></li>
+                        <li><a href="#cookies">Política de Cookies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Email: info@authflow.com</p>
+                    <p>Teléfono: +34 900 123 456</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AuthFlow. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

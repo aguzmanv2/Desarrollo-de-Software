@@ -1,0 +1,32 @@
+:root {
+    --color-primario: #0f172a;
+    --color-secundario: #1e293b;
+    --color-acento: #dc2626;
+    --color-acento-hover: #b91c1c;
+    --color-texto: #e2e8f0;
+    --color-texto-secundario: #cbd5e149;
+    --color-borde: #334155;
+    --color-fondo-input: #1e293b;
+    --color-exito: #10b981;
+    --color-error: #ef4444;
+    
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --fuente-tamano-base: 16px;
+    --fuente-tamano-h1: 2.5rem;
+    --fuente-tamano-h2: 2rem;
+    --fuente-tamano-h3: 1.5rem;
+    
+    --espaciado-xs: 0.5rem;
+    --espaciado-sm: 1rem;
+    --espaciado-md: 1.5rem;
+    --espaciado-lg: 1rem;
+    --espaciado-xl: 2rem;
+    
+    --radio-border: 8px;
+    --sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --sombra-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --sombra-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+    
+    --transicion-rapida: 150ms ease;
+    --transicion-normal: 300ms ease;
+}
